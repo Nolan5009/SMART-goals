@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
+
 h1, h2, h3, p, li{
     font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
@@ -17,8 +18,16 @@ h2{
     font-size: 56px;
     font-weight:400;
 }
+h3{
+    font-size: 48px;
+}
 p, li{
     font-size: 32px;
+}
+
+header h2{
+    text-align: center;
+    font-weight: 200;
 }
 
 header nav ul{
@@ -29,6 +38,11 @@ header nav ul{
     margin: 0px;
     list-style: none;
     align-items: center;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
 }
 
 section.hero-img-placeholder{
@@ -67,11 +81,57 @@ section.about-us{
     }
 }
 
+/* Robot info */
+.robot-info-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    margin-bottom: 10%;
+    & section{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        text-align: center;
+        & img{
+            width: 100%;
+            height: 60vh;
+        }
+    }
+}
 
+article.donate-to-us{
+    width: 98%;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    justify-self: center;
+    margin: 5% 0px 5% 0px;
+    & img{
+        width: 100%;
+        height: 60vh;
+        align-self: center;
+    }
+    .side-text{
+        margin-left: 5%;
+        & h2{
+            margin: 0%;
+        }
+        & p{
+            font-size: 24px;
+        }
+    }
+}
+
+.spreadsheet{
+    align-self: center;
+    width: 95%;
+    height: 70vh;
+    margin-bottom: 5%;
+}
 
 footer{
     position: relative;
     display: flex;
+    justify-content: center;
     flex-direction: column;
     overflow: hidden;
     padding-bottom: 25vh;
@@ -80,18 +140,57 @@ footer{
         grid-template-columns: 1fr 1fr 1fr;
         align-items: space-between;
         text-align: center;
-        margin-top: 5%;
+        margin-top: 3%;
         & ul{
             list-style: none;
         }
     }
     h1{
         position: absolute;
-        transform: translateY(70%);
-        left: -5%;
+        transform: translateY(100%);
+        left: -3%;
         text-align: center;
         font-size: 28vh;
         font-weight: 700;
     }
     background-color: #4669A1;
+}
+
+div.member-img{
+    width: 95%;
+    position: relative;
+    max-height: 560px;
+    overflow: hidden;
+    margin-bottom: 5%;
+    border-radius: 8px;
+    justify-self: center;
+    & img{
+        max-width: 100%;
+        height: fit-content;
+        z-index: -1;
+        border-radius: 8px 8px 8px 8px;
+    }
+    & p{
+        position: absolute;
+        bottom: 0;
+        height: 10%;
+        background-color: #fbc90d;
+        margin: 0;
+        width: 100%;
+        text-align: center;
+        border-radius: 0px 0px 8px 8px;
+    }
+}
+
+div.team-image-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    justify-content: center;
+}
+
+@media screen and (max-width: 1440px)  {
+    footer section.link-container h1{
+        transform: translateY(74%);
+    }
 }
